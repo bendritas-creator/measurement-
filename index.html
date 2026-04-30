@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قياس الحب 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+
+    /* 🎨 خلفية عصرية */
+    background: radial-gradient(circle at top, #ff4d6d, #ff8fa3, #ffb3c1);
+}
+
+.container {
+    margin-top: 80px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 85%;
+    max-width: 320px;
+    padding: 12px;
+    margin: 8px;
+    border: none;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 16px;
+}
+
+button {
+    width: 85%;
+    max-width: 320px;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #ff1e4d;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#result {
+    margin-top: 25px;
+    font-size: 24px;
+    font-weight: bold;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: 0.4s;
+}
+
+.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.footer {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* ❤️ قلوب متحركة */
+.heart {
+    position: fixed;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💖 قياس الحب 💖</h1>
+
+    <input id="name1" placeholder="اسم الشخص الأول">
+    <input id="name2" placeholder="اسم الشخص الثاني">
+
+    <button onclick="calculateLove()">احسب الحب</button>
+
+    <div id="result"></div>
+</div>
+
+<div class="footer">✨ Created by mounir ✨</div>
+
+<script>
+function calculateLove() {
+
+    let name1 = document.getElementById("name1").value.trim().toLowerCase().replace(/\s/g,"");
+    let name2 = document.getElementById("name2").value.trim().toLowerCase().replace(/\s/g,"");
+
+    if (!name1 || !name2) {
+        showResult("⚠️ اكتب الاسمين أولاً!");
+        return;
+    }
+
+    let str = name1 + name2;
+    let hash = 0;
+
+    for (let i = 0; i < str.length; i++) {
+        hash += str.charCodeAt(i) * (i + 1);
+    }
+
+    let love = hash % 101;
+
+    let message =
+        love > 80 ? "💍 حب قوي جداً"
+      : love > 50 ? "❤️ علاقة جميلة"
+      : love > 30 ? "🙂 ممكن تمشي"
+      : "😂 صداقة فقط";
+
+    showResult(`❤️ ${love}% ❤️\n${message}`);
+
+    // اهتزاز
+    if (navigator.vibrate) navigator.vibrate(100);
+
+    // قلوب
+    for (let i = 0; i < 12; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+
+function showResult(text) {
+    let result = document.getElementById("result");
+    result.innerText = text;
+    result.classList.remove("show");
+
+    setTimeout(() => {
+        result.classList.add("show");
+    }, 100);
+}
+</script>
+
+</body>
+</html>
